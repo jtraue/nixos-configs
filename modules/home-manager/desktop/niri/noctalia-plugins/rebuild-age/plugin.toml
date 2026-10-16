@@ -1,0 +1,11 @@
+id          = "jtraue/rebuild-age"
+name        = "Rebuild Age"
+version     = "1.0.0"
+plugin_api  = 22
+author      = "jtraue"
+icon        = "history"
+description = "Time since the NixOS system generation was last switched."
+
+[[widget]]
+id    = "rebuild-age"
+entry = "rebuild_age.luau"

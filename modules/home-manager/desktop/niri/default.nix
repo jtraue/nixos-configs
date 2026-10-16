@@ -111,6 +111,7 @@ in
 
         widget.wallhaven.type = "noctalia/wallhaven:wallhaven";
         widget.mirror_2.type = "elijaharch/wl-screen-mirror:mirror";
+        widget.rebuild_age.type = "jtraue/rebuild-age:rebuild-age";
         widget.date.format = "W{:%V %Y-%m-%d %H:%M}";
         widget.media.enabled = false;
 
@@ -146,6 +147,7 @@ in
             "bluetooth"
             "group:g1"
             "battery"
+            "rebuild_age"
             "spacer_5"
             "date"
             "spacer_4"
@@ -160,7 +162,15 @@ in
           smart_auto_hide = true;
         };
 
-        plugins.enabled = [ "raycursive/niri-displays" "noctalia/wallhaven" "elijaharch/wl-screen-mirror" ];
+        plugins.enabled = [ "raycursive/niri-displays" "noctalia/wallhaven" "elijaharch/wl-screen-mirror" "jtraue/rebuild-age" ];
+        plugins.source = [
+          {
+            name = "nix";
+            kind = "path";
+            location = "${./noctalia-plugins}";
+            enabled = true;
+          }
+        ];
       };
     };
   };
