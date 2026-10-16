@@ -1,4 +1,4 @@
-{ config, lib, inputs, osConfig ? null, ... }:
+{ config, lib, pkgs, inputs, osConfig ? null, ... }:
 let
   cfg = config.my.desktop.niri;
 
@@ -35,6 +35,9 @@ in
     ];
 
     xdg.configFile."niri/config.kdl".source = ./config.kdl;
+
+    # config.kdl's XF86MonBrightness{Up,Down} binds spawn it.
+    home.packages = [ pkgs.brightnessctl ];
 
     # noctalia's "alacritty" template (below) only manages
     # ~/.config/alacritty/themes/noctalia.toml (colors); the font has to be
