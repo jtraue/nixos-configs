@@ -14,7 +14,10 @@ function update()
 			barWidget.setText("?")
 			return
 		end
-		barWidget.setText(formatAge(os.time() - switchedAt))
+		local age = os.time() - switchedAt
+		barWidget.setText(formatAge(age))
+		-- "on_surface" falls back to the widget's configured color.
+		barWidget.setColor(age >= 7 * 86400 and "error" or "on_surface")
 		barWidget.setTooltip("Last switch: " .. os.date("%Y-%m-%d %H:%M", switchedAt))
 	end)
 end
