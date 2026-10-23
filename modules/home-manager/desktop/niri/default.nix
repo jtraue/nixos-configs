@@ -163,7 +163,20 @@ in
         };
 
         plugins.enabled = [ "raycursive/niri-displays" "noctalia/wallhaven" "elijaharch/wl-screen-mirror" "jtraue/rebuild-age" ];
+        # Declaring any source replaces Noctalia's built-in list, so official and community must be restated.
         plugins.source = [
+          {
+            name = "official";
+            kind = "git";
+            location = "https://github.com/noctalia-dev/official-plugins";
+            enabled = true;
+          }
+          {
+            name = "community";
+            kind = "git";
+            location = "https://github.com/noctalia-dev/community-plugins";
+            enabled = true;
+          }
           {
             name = "nix";
             kind = "path";
