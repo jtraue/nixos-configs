@@ -61,12 +61,12 @@ in
         # This may also be a string or path to a .toml file.
         theme = {
           mode = "dark";
-          source = "builtin";
+          source = "community";
           builtin = "Gruvbox";
-          community_palette = "Solarized";
+          community_palette = "Gruvbox Material Medium";
           wallpaper_scheme = "m3-content";
           templates = {
-            builtin_ids = [ "alacritty" "btop" "niri" "qt" "gtk3" "gtk4" ];
+            builtin_ids = [ "alacritty" "btop" "gtk3" "gtk4" "niri" "qt" ];
             community_ids = [ "fuzzel" "zellij" "tmux" ];
           };
         };
@@ -97,38 +97,67 @@ in
         };
 
         shell = {
-          app_icon_colorize = true;
+          polkit_colorize_icons = true;
+          screen_time_colorize_icons = true;
+          launcher.colorize_icons = true;
+          window_switcher.colorize_icons = true;
+        };
+        audio.colorize_icons = true;
+        notification.colorize_icons = true;
+
+        control_center = {
+          hidden_tabs = [ "media" "audio" "weather" ];
+          shortcuts = [
+            { type = "wifi"; }
+            { type = "bluetooth"; }
+            { type = "caffeine"; }
+            { type = "notification"; }
+            { type = "dark_mode"; }
+            { type = "power_profile"; }
+          ];
+          calendar.show_week_numbers = true;
         };
 
-        control_center.calendar = {
-          show_week_numbers = true;
+        location.auto_locate = true;
+
+        lockscreen = {
+          grace_period_seconds = 3;
+          transition = [ "fade" ];
         };
 
         widget.workspaces = {
           label_source = "name";
           max_label_chars = 10;
+          colorize_icons = true;
         };
+        widget.taskbar.colorize_icons = true;
+        widget.tray.colorize_icons = true;
+        widget.active_window.colorize_icons = true;
 
         widget.wallhaven.type = "noctalia/wallhaven:wallhaven";
         widget.mirror_2.type = "elijaharch/wl-screen-mirror:mirror";
-        widget.rebuild_age.type = "jtraue/rebuild-age:rebuild-age";
+        widget."rebuild-age".type = "jtraue/rebuild-age:rebuild-age";
+        widget.widget_2.type = "liamwh/emoji-picker:widget";
         widget.date.format = "W{:%V %Y-%m-%d %H:%M}";
         widget.media.enabled = false;
 
         widget.spacer_2.type = "spacer";
-        widget.spacer_3.type = "spacer";
+        widget.spacer_3 = {
+          type = "spacer";
+          enabled = false;
+        };
         widget.spacer_4.type = "spacer";
         widget.spacer_5.type = "spacer";
         widget.spacer_6.type = "spacer";
         widget.spacer_7.type = "spacer";
 
         bar.default = {
-          start = [ "launcher" "workspaces" "spacer_2" "wallpaper" "wallhaven" "spacer_3" "screenshot" "mirror_2" ];
+          start = [ "launcher" "workspaces" "spacer_2" "wallpaper" "wallhaven" "spacer_3" "screenshot" "widget_2" "mirror_2" ];
           capsule_group = [
             {
               id = "g1";
               members = [ "brightness" ];
-              fill = "surface_variant";
+              fill = "surface_container";
               padding = 6.0;
               opacity = 1.0;
               accordion = false;
@@ -145,9 +174,10 @@ in
             "spacer_6"
             "network"
             "bluetooth"
+            "volume"
             "group:g1"
+            "rebuild-age"
             "battery"
-            "rebuild_age"
             "spacer_5"
             "date"
             "spacer_4"
@@ -157,12 +187,13 @@ in
         };
 
         dock = {
+          colorize_icons = true;
           enabled = true;
           reserve_space = false;
           smart_auto_hide = true;
         };
 
-        plugins.enabled = [ "raycursive/niri-displays" "noctalia/wallhaven" "elijaharch/wl-screen-mirror" "jtraue/rebuild-age" ];
+        plugins.enabled = [ "raycursive/niri-displays" "noctalia/wallhaven" "elijaharch/wl-screen-mirror" "liamwh/emoji-picker" "jtraue/rebuild-age" ];
         # Declaring any source replaces Noctalia's built-in list, so official and community must be restated.
         plugins.source = [
           {
