@@ -654,3 +654,8 @@ binds {
     // moving the mouse or pressing any other key.
     Mod+Shift+P { power-off-monitors; }
 }
+
+// noctalia's "niri" theme template writes noctalia.kdl and would append this
+// include itself, but this file is read-only in the store. optional=true keeps
+// niri starting on a fresh machine before noctalia has generated the file.
+include optional=true "noctalia.kdl"
